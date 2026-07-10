@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact &amp; Location | St. George's Anglican Church</title>
+<meta name="description" content="Get in touch with St. George's Anglican Church, and find directions and service times.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .map-plate {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(color-mix(in srgb, var(--line) 60%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, color-mix(in srgb, var(--line) 60%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+      var(--bg-raised);
+    position: relative;
+    overflow: hidden;
+  }
+  .map-plate svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -70%);
+    width: 48px;
+    height: 48px;
+    color: var(--accent);
+  }
+  .map-plate span {
+    position: absolute;
+    bottom: var(--space-2);
+    left: var(--space-2);
+    right: var(--space-2);
+    font-size: var(--fs-small);
+    color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Primary">
+    <a class="wordmark" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M12 2 C7 2 4 6 4 11 V22 H20 V11 C20 6 17 2 12 2 Z"/>
+        <path d="M12 6 V22 M6 22 V13 H18 V22"/>
+      </svg>
+      <span class="wordmark-text">St. George's<small>Anglican Church</small></span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links-mobile" aria-label="Toggle navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+      <li><a class="btn btn-gold" href="booking.html">Book Now</a></li>
+    </ul>
+  </nav>
+  <div class="nav-links-mobile" id="nav-links-mobile">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="news.html">News</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+    <a href="booking.html">Book Now</a>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="wrap">
+    <p class="eyebrow">Get in touch</p>
+    <h1>Contact &amp; location</h1>
+    <p class="lede mb-0">We'd love to hear from you — for pastoral care, parish life, or booking enquiries.</p>
+  </div>
+</div>
+
+<main>
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div>
+        <div class="map-plate" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
+          <span>12 Cathedral Road, Cape Town, 8001 &mdash; on-street and church-lot parking available.</span>
+        </div>
+        <div class="stack" style="margin-top: var(--space-4);">
+          <div>
+            <h3 class="mt-0">Address</h3>
+            <p class="mb-0 text-soft">12 Cathedral Road<br>Cape Town, 8001<br>South Africa</p>
+          </div>
+          <div>
+            <h3>Phone &amp; email</h3>
+            <p class="mb-0 text-soft">
+              Parish office: <a href="tel:+27211234567">(021) 123-4567</a><br>
+              General enquiries: <a href="mailto:office@stgeorgeschurch.co.za">office@stgeorgeschurch.co.za</a><br>
+              Bookings: <a href="mailto:bookings@stgeorgeschurch.co.za">bookings@stgeorgeschurch.co.za</a>
+            </p>
+          </div>
+          <div>
+            <h3>Office hours</h3>
+            <p class="mb-0 text-soft">Monday–Friday, 09:00–13:00, or by appointment.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="mt-0">Send us a message</h2>
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="contact-name">Full name</label>
+            <input type="text" id="contact-name" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email</label>
+            <input type="email" id="contact-email" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-reason">Reason for contact</label>
+            <select id="contact-reason" required>
+              <option value="">Select a reason</option>
+              <option value="general">General enquiry</option>
+              <option value="pastoral">Pastoral care</option>
+              <option value="wedding-baptism">Wedding / baptism preparation</option>
+              <option value="booking">Church or hall booking</option>
+              <option value="ministries">Joining a ministry or group</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" rows="5" required></textarea>
+          </div>
+          <button class="btn btn-gold" type="submit">Send message</button>
+        </form>
+        <div id="contact-confirmation" class="included" style="display:none;">
+          <h4 class="mt-0">Thank you</h4>
+          <p class="mb-0">Your message has been noted. The parish office will get back to you within two business days. For a venue booking, you can also <a href="booking.html">check availability directly</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h3>St. George's Anglican Church</h3>
+      <p class="text-soft mb-0">A welcoming Anglican parish serving our community with worship, fellowship, and care — and a historic church and hall available to host your own occasions.</p>
+    </div>
+    <div>
+      <h3>Visit &amp; Contact</h3>
+      <p class="mb-0">
+        <a href="contact.html">12 Cathedral Road, Cape Town</a><br>
+        <a href="tel:+27211234567">(021) 123-4567</a><br>
+        <a href="mailto:office@stgeorgeschurch.co.za">office@stgeorgeschurch.co.za</a>
+      </p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <p class="mb-0">
+        <a href="services.html">Service times</a><br>
+        <a href="news.html">News &amp; sermons</a><br>
+        <a href="booking.html">Book the church or hall</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="mb-0">&copy; 2026 St. George's Anglican Church. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/contact.js"></script>
+</body>
+</html>

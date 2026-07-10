@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book the Church or Hall | St. George's Anglican Church</title>
+<meta name="description" content="Check availability and request a booking for St. George's Anglican Church and parish hall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Primary">
+    <a class="wordmark" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M12 2 C7 2 4 6 4 11 V22 H20 V11 C20 6 17 2 12 2 Z"/>
+        <path d="M12 6 V22 M6 22 V13 H18 V22"/>
+      </svg>
+      <span class="wordmark-text">St. George's<small>Anglican Church</small></span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links-mobile" aria-label="Toggle navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a class="btn btn-gold" href="booking.html" aria-current="page">Book Now</a></li>
+    </ul>
+  </nav>
+  <div class="nav-links-mobile" id="nav-links-mobile">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="news.html">News</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html" aria-current="page">Book Now</a>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="wrap">
+    <p class="eyebrow">Venue hire</p>
+    <h1>Book the church or hall</h1>
+    <p class="lede mb-0">Perfect for weddings, baptisms, funerals, receptions, and community events.</p>
+  </div>
+</div>
+
+<main>
+  <section class="section">
+    <div class="wrap grid grid-2">
+
+      <div class="stack">
+        <h2>Our services</h2>
+
+        <div class="card">
+          <h3 class="mt-0">Church Hire</h3>
+          <p class="text-soft">Perfect for weddings, baptisms, and funerals</p>
+          <div class="price">R3,500</div>
+          <div class="included">
+            <h4>Includes</h4>
+            <ul>
+              <li>Use of the church building</li>
+              <li>Seating for 80 guests inside</li>
+              <li>Overflow seating for 50 additional guests outside</li>
+              <li>Basic sound system</li>
+              <li>Parking facilities</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="mt-0">Hall Hire</h3>
+          <p class="text-soft">Ideal for receptions, meetings, and community events</p>
+          <div class="price">R4,500</div>
+          <div class="included">
+            <h4>Includes</h4>
+            <ul>
+              <li>Use of the hall</li>
+              <li>Use of the kitchen facilities</li>
+              <li>Tables and chairs for 100 guests</li>
+              <li>Crockery and cutlery for 100 guests</li>
+              <li>Tablecloths</li>
+              <li>Parking facilities</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="mt-0">Church &amp; Hall Combo</h3>
+          <p class="text-soft">Perfect for weddings or events requiring both ceremony and reception spaces</p>
+          <div class="price-combo">Special combo price: R7,500</div>
+          <p class="badge">Save R500 when booking both together</p>
+          <div class="included">
+            <h4>Includes</h4>
+            <ul>
+              <li>Use of both the church and hall on the same day</li>
+              <li>Church: seating for 80 guests inside + 50 overflow</li>
+              <li>Hall: tables, chairs, crockery and cutlery for 100 guests</li>
+              <li>Kitchen facilities in the hall</li>
+              <li>Tablecloths</li>
+              <li>Parking facilities</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2>Availability calendar</h2>
+        <p class="text-soft">Select a date to check availability and start a booking.</p>
+        <div class="card">
+          <div class="scroll-x" id="calendar-container">
+            <!-- Calendar generated by assets/js/booking.js -->
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--available-bg); outline:1px solid var(--available);"></span>Available</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--booked-bg);"></span>Booked</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--bg); outline:1px solid var(--line);"></span>Unavailable / Sunday</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="booking-form-section">
+    <div class="wrap">
+      <div class="card booking-form" id="booking-form" style="display:none; max-width: var(--content-narrow); margin-inline:auto;">
+        <h2 class="mt-0">Make a booking</h2>
+        <p id="selected-date-display" class="text-soft"></p>
+
+        <form id="booking-details">
+          <div class="form-group">
+            <label for="service-type">Service type</label>
+            <select id="service-type" required>
+              <option value="">Select a service</option>
+              <option value="church">Church Hire (R3,500) — Weddings, Baptisms, Funerals</option>
+              <option value="hall">Hall Hire (R4,500) — Includes kitchen, tables, chairs, etc.</option>
+              <option value="combo">Church &amp; Hall Combo (R7,500) — Save R500!</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="event-type">Event type</label>
+            <input type="text" id="event-type" placeholder="e.g., Wedding, Baptism, Community Meeting" required>
+          </div>
+
+          <div class="form-group" id="church-time-section">
+            <label for="church-start-time">Church start time</label>
+            <input type="time" id="church-start-time">
+          </div>
+
+          <div class="form-group" id="church-end-time-section">
+            <label for="church-end-time">Church end time</label>
+            <input type="time" id="church-end-time">
+          </div>
+
+          <div class="form-group" id="hall-time-section">
+            <label for="hall-start-time">Hall start time</label>
+            <input type="time" id="hall-start-time">
+          </div>
+
+          <div class="form-group" id="hall-end-time-section">
+            <label for="hall-end-time">Hall end time (must be by 11 PM)</label>
+            <input type="time" id="hall-end-time" max="23:00" required>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-count">Estimated number of guests</label>
+            <input type="number" id="guest-count" min="1" max="150" required>
+            <small id="guest-warning" class="field-note"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-name">Full name</label>
+            <input type="text" id="contact-name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Email</label>
+            <input type="email" id="contact-email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-phone">Phone number</label>
+            <input type="tel" id="contact-phone" required>
+          </div>
+
+          <div class="form-group">
+            <label for="special-requests">Special requests</label>
+            <textarea id="special-requests" rows="4" placeholder="Any special requirements or requests?"></textarea>
+          </div>
+
+          <div class="form-group checkbox-row">
+            <input type="checkbox" id="terms-accept" required>
+            <label for="terms-accept">I accept the <a href="#terms">Terms &amp; Conditions</a></label>
+          </div>
+
+          <div class="price-summary">
+            <h3 class="mt-0 mb-0">Total: <span class="total tabular" id="total-price">R0</span></h3>
+            <p class="mb-0"><strong>R3,000 breakage deposit required</strong> — payable upon confirmation</p>
+          </div>
+
+          <button class="btn btn-gold" type="submit">Submit booking request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="terms">
+    <div class="wrap">
+      <div class="terms">
+        <h2 class="mt-0">Terms &amp; Conditions</h2>
+        <ul>
+          <li>Bookings are only available from Monday to Saturday.</li>
+          <li>Use of the hall is limited until 11:00 PM.</li>
+          <li>A R3,000 breakage deposit is required for all bookings and will be refunded after the event if no damage occurs.</li>
+          <li>Crockery and cutlery are available for up to 100 guests.</li>
+          <li>All bookings are subject to availability and confirmation by church administration.</li>
+          <li>Cancellations must be made at least 14 days in advance for a full refund of any payments (excluding deposit).</li>
+          <li>The deposit will be forfeited if cancellation is made less than 14 days before the event.</li>
+          <li>No external catering equipment may be brought in without prior approval.</li>
+          <li>Alcohol policy must be discussed and approved in advance.</li>
+          <li>For combo bookings, both church and hall must be used on the same date.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h3>St. George's Anglican Church</h3>
+      <p class="text-soft mb-0">A welcoming Anglican parish serving our community with worship, fellowship, and care — and a historic church and hall available to host your own occasions.</p>
+    </div>
+    <div>
+      <h3>Visit &amp; Contact</h3>
+      <p class="mb-0">
+        <a href="contact.html">12 Cathedral Road, Cape Town</a><br>
+        <a href="tel:+27211234567">(021) 123-4567</a><br>
+        <a href="mailto:bookings@stgeorgeschurch.co.za">bookings@stgeorgeschurch.co.za</a>
+      </p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <p class="mb-0">
+        <a href="services.html">Service times</a><br>
+        <a href="news.html">News &amp; sermons</a><br>
+        <a href="booking.html">Book the church or hall</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="mb-0">&copy; 2026 St. George's Anglican Church. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/booking.js"></script>
+</body>
+</html>
