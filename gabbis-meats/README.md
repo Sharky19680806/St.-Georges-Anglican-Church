@@ -8,13 +8,34 @@ It is deliberately *not* a replacement for the WooCommerce store. Every buying C
 deep-links into the existing shop, so cart, checkout, stock and pricing stay where
 they already work.
 
+### Why category pages, not product pages
+
+There are five **product-category** pages (beef, lamb, pork, chicken, wine), not
+~100 individual product pages. The live catalogue's product names, weights and
+prices could not be retrieved, and inventing them would put fake prices on a real
+business. Category pages carry the part that does not go stale — what each range
+is, and which cut to buy for what you're cooking — and hand off to the shop for
+anything that changes.
+
+If you export the real catalogue (name, category, weight/unit, price, description,
+image), individual product pages become straightforward to generate from it.
+
+The funnel is: home category card → category page → shop category. The header,
+hero and footer CTAs still go **straight** to the shop, so a visitor who already
+knows what they want is never forced through the middle step.
+
 ## Files
 
 ```
 index.html         Home — hero, trust bar, category grid, how-it-works,
                    Kalahari feature, trade band, newsletter, FAQ, final CTA
-meat-cuts.html     The Range — every category with cut descriptions, plus a
+meat-cuts.html     The Range — hub linking to the five category pages, plus a
                    "start from what you're cooking" chooser
+beef.html          Beef — nine sub-ranges, cut guide, dry vs wet ageing, FAQ
+lamb.html          Lamb — chops and primals, cut guide, trimming options, FAQ
+pork.html          Pork — five sub-ranges, cut guide, crackling method, FAQ
+chicken.html       Chicken — whole/portioned/deboned, cut guide, FAQ
+wine.html          Wine — why the list exists, pairing guide, FAQ
 trade.html         Trade & wholesale — value props, progressive enquiry form, trade FAQ
 about.html         Gabbi's story, the restaurant heritage, sourcing, who we supply
 contact.html       Three contact routes, address/hours/delivery, message form
@@ -41,14 +62,15 @@ these is a deliberate fix:
 | --- | --- |
 | No single obvious next action | One primary CTA (`Shop online`) repeated in header, hero, every section break and a sticky mobile bar |
 | Ordering path unclear on mobile | Sticky bottom action bar (Call / Shop) plus a persistent WhatsApp FAB — SA butchery customers order by WhatsApp |
-| Category browsing buried | Six category cards on the home page, whole card clickable, each deep-linked to its shop category |
+| Category browsing buried | Six category cards on the home page, whole card clickable, each opening a full category page that hands off to the shop |
 | Quality claims unsubstantiated | Free-range / no-hormones / dry-aged claims moved above the fold and repeated as a trust bar, since that is the actual price justification |
+| No landing page per product line | A page per category, each targeting its own search intent with a cut-by-cut guide rather than a bare product grid |
 | Trade business invisible | Dedicated `trade.html` with its own enquiry form and its own CTA in the nav and home page |
 | No repeat-purchase mechanism | Weekly-specials capture on the home page, plus an opt-in checkbox pre-ticked on both other forms |
 | No list-building at point of interest | Newsletter block sits after the value content, before the FAQ — where intent is highest |
-| Objections unanswered | FAQ blocks on home and trade pages covering delivery, frozen-vs-fresh, dry aging, and minimums |
+| Objections unanswered | FAQ blocks on the home, trade and all five category pages, covering delivery, frozen-vs-fresh, ageing, portioning and trade minimums |
 | Slow, heavy page | Zero JS frameworks, zero images, all icons inline SVG; only external request is Google Fonts, which degrades to system fonts |
-| Weak SEO/social surface | Per-page title, meta description, canonical, Open Graph tags; `Butcher` JSON-LD on the home page |
+| Weak SEO/social surface | Per-page title, meta description, canonical, Open Graph tags; `Butcher` JSON-LD on the home page and `BreadcrumbList` on every range page |
 
 Accessibility and resilience are built in: skip links, `aria-current` on both nav
 lists, `aria-expanded` on the nav toggle, focus-visible rings, 48px minimum touch
@@ -81,10 +103,12 @@ Confirmed to exist: `/shop/`, `/shop/beef/`, `/shop/wines/`,
 `/product-category/beef/kalahari-free-range/`, `/about/`, `/contact/`, `/meat-cuts/`.
 
 **Inferred by pattern and not yet verified:** `/shop/lamb/`, `/shop/pork/`,
-`/shop/chicken/`. Click each one before launch. Sub-category cards on
-`meat-cuts.html` (dry aged, wet aged, boerewors, bacon, etc.) intentionally point
-at their *parent* category rather than a guessed sub-category URL — retarget them
-once you have the real slugs.
+`/shop/chicken/`. Click each one before launch. These are also used as the
+`<link rel="canonical">` on `lamb.html`, `pork.html` and `chicken.html`, so a wrong
+slug there is an SEO problem as well as a broken button. Sub-range cards on the category
+pages (dry aged, wet aged, boerewors, bacon, etc.) intentionally point at their
+*parent* shop category rather than a guessed sub-category URL — retarget them once
+you have the real slugs. Only `kalahari-free-range` is a confirmed deep link.
 
 Product counts shown on the cards (52 beef, 19 lamb, 28 pork) come from the live
 catalogue at time of writing and will drift. Either update them or drop them.
@@ -136,9 +160,11 @@ Fonts per page. If that request is blocked the pages fall back to the declared
 system serif/sans and stay fully usable — that's intended, not a bug.
 
 There is no templating layer. **The header nav, footer and the WhatsApp FAB /
-mobile bar are repeated by hand in all five HTML files — when one changes, change
-all five.** The active nav link is marked with `aria-current="page"` on both the
-desktop (`.nav-links`) and mobile (`.nav-links-mobile`) lists.
+mobile bar are repeated by hand in all ten HTML files — when one changes, change
+all ten.** The active nav link is marked with `aria-current="page"` on both the
+desktop (`.nav-links`) and mobile (`.nav-links-mobile`) lists; the five category
+pages instead mark *The Range* with `aria-current="true"`, meaning "current
+section, not current page".
 
 ## Relationship to the rest of this repo
 

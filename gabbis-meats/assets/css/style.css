@@ -685,7 +685,9 @@ hr {
   background: var(--surface-2);
 }
 
-.nav-links a[aria-current="page"] {
+/* Any aria-current value, not just "page" — category pages mark The Range
+   with aria-current="true" to show section context. */
+.nav-links a[aria-current] {
   color: var(--brand);
   font-weight: 700;
 }
@@ -790,7 +792,7 @@ hr {
     text-decoration: none;
   }
 
-  .nav-links-mobile a[aria-current="page"] {
+  .nav-links-mobile a[aria-current] {
     color: var(--brand);
   }
 
@@ -1595,6 +1597,117 @@ hr {
 }
 
 /* --------------------------------------------------------------------------
+   12b. Category sub-nav
+   Lets a visitor hop straight between product categories without going back
+   through the hub. Scrolls horizontally on narrow screens rather than wrapping.
+   -------------------------------------------------------------------------- */
+
+.subnav {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.subnav-inner {
+  display: flex;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-block: var(--sp-3);
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.subnav a {
+  flex: none;
+  padding: 0.5em 1.15em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.subnav a:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.subnav a[aria-current] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-ink);
+}
+
+/* --------------------------------------------------------------------------
+   12c. Cut guide table
+   -------------------------------------------------------------------------- */
+
+/* Wide content must scroll inside its own container so the page body never
+   scrolls sideways. */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.cut-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+
+.cut-table th,
+.cut-table td {
+  text-align: left;
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.cut-table thead th {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+.cut-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cut-table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.cut-table td:first-child {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cut-table td:nth-child(2) {
+  color: var(--brand);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cut-table td:last-child {
+  color: var(--muted);
+  min-width: 260px;
+}
+
+/* --------------------------------------------------------------------------
    13. Cut table (meat cuts page)
    -------------------------------------------------------------------------- */
 
@@ -1629,6 +1742,14 @@ hr {
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+/* Cap at three columns: the sub-range counts (9, 5, 3, 2) all divide tidily
+   into rows of three, where auto-fit's four columns orphans a single card. */
+@media (min-width: 900px) {
+  .cut-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .cut-item {
